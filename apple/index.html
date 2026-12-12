@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APPLE — Experience The Extraordinary | Interactive Product Showcase</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            appleBlack: '#000000',
+            appleWhite: '#FFFFFF',
+            appleGray: '#F5F5F7',
+            appleDark: '#1D1D1F',
+            appleSilver: '#D2D2D7',
+            appleBlue: '#0071E3',
+            appleBlueHover: '#0077ED',
+            appleSubtext: '#86868B',
+          },
+          letterSpacing: {
+            tighterApple: '-0.035em',
+            tightApple: '-0.022em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Styles & Typography */
+    :root {
+      --bg-black: #000000;
+      --bg-white: #FFFFFF;
+      --bg-gray: #F5F5F7;
+      --text-dark: #1D1D1F;
+      --silver: #D2D2D7;
+      --blue: #0071E3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #424245;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6e6e73;
+    }
+
+    /* Cinematic Loader Curtain */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s ease;
+    }
+    #page-loader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Glassmorphic Header */
+    .glass-nav {
+      background: rgba(22, 22, 23, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero Text Stagger Reveal */
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .hero-reveal-1 {
+      animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    }
+    .hero-reveal-2 {
+      animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+    }
+    .hero-reveal-3 {
+      animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+    }
+    .hero-reveal-4 {
+      animation: heroFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+    }
+
+    /* Subtle Floating Animation */
+    @keyframes subtleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    .float-device {
+      animation: subtleFloat 6s ease-in-out infinite;
+    }
+
+    /* Scroll Indicator Pulse */
+    @keyframes scrollWheel {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+    .scroll-dot {
+      animation: scrollWheel 1.8s cubic-bezier(0.15, 0.41, 0.69, 0.94) infinite;
+    }
+
+    /* Intersection Observer Scroll Reveals */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Image Crossfade & Hover Zoom */
+    .img-zoom-container {
+      overflow: hidden;
+    }
+    .img-zoom-container img {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    .img-zoom-container:hover img {
+      transform: scale(1.035);
+    }
+
+    .crossfade-img {
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .crossfade-img.switching {
+      opacity: 0.25;
+      transform: scale(0.985);
+    }
+
+    /* Swatch Ring Selection */
+    .swatch-btn {
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+    .swatch-btn.active::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #0071E3;
+    }
+
+    /* Drawer & Modal Transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .cart-panel {
+      transform: translateX(100%);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cart-panel.open {
+      transform: translateX(0);
+    }
+
+    .modal-box {
+      opacity: 0;
+      transform: scale(0.95) translateY(16px);
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-backdrop.open .modal-box {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      background: rgba(29, 29, 31, 0.92);
+      backdrop-filter: blur(16px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 18px;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
+
+  <!-- CINEMATIC PAGE LOADER -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="flex flex-col items-center gap-4">
+      <!-- Minimalist Apple-inspired Geometric Mark -->
+      <svg class="w-10 h-10 text-white animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.97 1.08.08 2.17-.54 2.84-1.35z"/>
+      </svg>
+      <span class="text-xs uppercase tracking-[0.28em] text-[#86868B] font-medium">Apple Experience</span>
+    </div>
+  </div>
+
+  <!-- STICKY MINIMALIST GLASSMORPHIC NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav text-white transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <!-- Brand Wordmark + Educational Badge -->
+      <div class="flex items-center gap-3">
+        <a href="#hero" class="flex items-center gap-2 text-white hover:opacity-80 transition-opacity" aria-label="APPLE Home">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.97 1.08.08 2.17-.54 2.84-1.35z"/>
+          </svg>
+          <span class="font-semibold tracking-tight text-sm">APPLE</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium tracking-wide uppercase bg-white/10 text-[#D2D2D7] border border-white/10">
+          Educational Concept
+        </span>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-normal text-[#D2D2D7]">
+        <a href="#universe" class="hover:text-white transition-colors">Store</a>
+        <a href="#iphone-showcase" class="hover:text-white transition-colors">iPhone</a>
+        <a href="#macbook-showcase" class="hover:text-white transition-colors">Mac</a>
+        <a href="#ipad-showcase" class="hover:text-white transition-colors">iPad</a>
+        <a href="#watch-airpods" class="hover:text-white transition-colors">Watch &amp; AirPods</a>
+        <a href="#configurator" class="hover:text-white transition-colors">Configure</a>
+        <a href="#catalog" class="hover:text-white transition-colors">Catalog</a>
+        <a href="#ecosystem" class="hover:text-white transition-colors">Ecosystem</a>
+        <a href="#contact" class="hover:text-white transition-colors">Support</a>
+      </nav>
+
+      <!-- Action Controls: Favorites, Shopping Bag, Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Favorites Filter Shortcut -->
+        <button id="nav-fav-btn" onclick="jumpToFavorites()" class="relative p-2 rounded-full text-[#D2D2D7] hover:text-white hover:bg-white/10 transition-all" aria-label="View Saved Favorites" title="Saved Favorites">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span id="fav-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#0071E3] text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Shopping Bag Button -->
+        <button id="open-cart-btn" onclick="toggleCartDrawer(true)" class="relative p-2 rounded-full text-[#D2D2D7] hover:text-white hover:bg-white/10 transition-all" aria-label="Open Shopping Bag" title="Shopping Bag">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span id="cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#0071E3] text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full text-[#D2D2D7] hover:text-white hover:bg-white/10 transition-all" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#161617]/95 backdrop-blur-xl border-b border-white/10 px-6 py-6">
+      <div class="flex flex-col space-y-4 text-base font-medium text-[#D2D2D7]">
+        <a href="#universe" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">Explore Universe</a>
+        <a href="#iphone-showcase" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">iPhone</a>
+        <a href="#macbook-showcase" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">MacBook</a>
+        <a href="#ipad-showcase" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">iPad</a>
+        <a href="#watch-airpods" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">Apple Watch &amp; AirPods</a>
+        <a href="#configurator" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">Product Configurator</a>
+        <a href="#catalog" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">Device Catalog</a>
+        <a href="#ecosystem" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">Ecosystem</a>
+        <a href="#contact" onclick="toggleMobileMenu(false)" class="hover:text-white py-1">Support &amp; Contact</a>
+      </div>
+      <div class="mt-6 pt-4 border-t border-white/10 text-xs text-[#86868B]">
+        Independent educational concept showcase — not an official Apple website.
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-screen bg-black text-white flex flex-col justify-between pt-24 pb-12 overflow-hidden">
+    <!-- Subtle Ambient Radial Glow -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(0,113,227,0.14)_0%,_rgba(0,0,0,0)_68%)]"></div>
+
+    <!-- Main Hero Copy -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center mt-8 sm:mt-14">
+      <p class="hero-reveal-1 text-xs sm:text-sm uppercase tracking-[0.25em] text-[#86868B] font-medium mb-4">
+        Independent Educational Showcase
+      </p>
+      <h1 class="hero-reveal-2 text-5xl sm:text-7xl md:text-[84px] font-semibold tracking-tighterApple leading-[1.03] bg-gradient-to-b from-white via-white to-[#A1A1A6] bg-clip-text text-transparent">
+        Experience<br />The Extraordinary.
+      </h1>
+      <p class="hero-reveal-3 mt-5 sm:mt-6 text-lg sm:text-2xl text-[#A1A1A6] font-normal max-w-2xl mx-auto tracking-tightApple">
+        Discover technology designed to inspire.
+      </p>
+
+      <!-- Hero CTAs -->
+      <div class="hero-reveal-3 mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href="#catalog" class="px-7 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm sm:text-base font-medium transition-all duration-300 shadow-[0_0_30px_rgba(0,113,227,0.35)] hover:shadow-[0_0_40px_rgba(0,113,227,0.55)]">
+          Explore Products
+        </a>
+        <a href="#universe" class="px-7 py-3.5 rounded-full border border-white/25 hover:border-white hover:bg-white/10 text-white text-sm sm:text-base font-medium transition-all duration-300 flex items-center gap-2">
+          <span>Discover More</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Flagship Hardware Photography with Subtle Parallax -->
+    <div id="hero-parallax-wrapper" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12 w-full hero-reveal-4">
+      <div class="relative rounded-3xl overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.9)] border border-white/10 bg-[#0a0a0c]">
+        <img
+          src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1800&q=85"
+          alt="Flagship Titanium Smartphone Precision Finish"
+          class="w-full h-[340px] sm:h-[460px] md:h-[540px] object-cover object-center float-device"
+          onerror="this.src='https://placehold.co/1600x900/0a0a0c/FFFFFF?text=Flagship+Titanium+Design'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30"></div>
+        <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[#D2D2D7]">
+          <span class="font-medium tracking-wide">Aerospace-Grade Titanium. Pro Camera System.</span>
+          <span class="text-[#86868B]">Scroll to explore the lineup</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smooth Scroll Indicator -->
+    <div class="relative z-10 mt-8 flex flex-col items-center justify-center">
+      <a href="#universe" aria-label="Scroll down to Apple Universe" class="group flex flex-col items-center gap-2 text-[#86868B] hover:text-white transition-colors">
+        <div class="w-6 h-10 rounded-full border border-white/25 flex justify-center pt-2">
+          <span class="w-1 h-2 rounded-full bg-white scroll-dot"></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. PRODUCT SHOWCASE ("Explore the Apple Universe")                    -->
+  <!-- ===================================================================== -->
+  <section id="universe" class="py-24 sm:py-32 bg-[#F5F5F7] text-[#1D1D1F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-16 sm:mb-20 reveal-on-scroll">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#0071E3]">The Lineup</span>
+        <h2 class="mt-3 text-4xl sm:text-6xl font-semibold tracking-tightApple text-[#1D1D1F]">
+          Explore the Apple Universe
+        </h2>
+        <p class="mt-4 text-lg sm:text-xl text-[#6E6E73] font-normal">
+          Six iconic product families engineered with seamless hardware and software harmony.
+        </p>
+      </div>
+
+      <!-- 6 Alternating Dark & Light Bento Showcase Bands -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        
+        <!-- 1. iPhone (Dark Cinematic Card) -->
+        <article class="reveal-on-scroll group relative rounded-[28px] overflow-hidden bg-black text-white p-8 sm:p-10 flex flex-col justify-between min-h-[520px] shadow-xl">
+          <div class="relative z-10 text-center max-w-md mx-auto">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#86868B]">Pro. Beyond.</span>
+            <h3 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tightApple">iPhone</h3>
+            <p class="mt-2 text-sm sm:text-base text-[#A1A1A6]">
+              Titanium strength, pro-level computational photography, and extraordinary all-day battery life.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button onclick="openProductModal('iphone-16-pro-max')" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium transition-colors">
+                Product Details
+              </button>
+              <button onclick="configureProduct('iphone-16-pro-max')" class="px-5 py-2.5 rounded-full border border-white/25 hover:border-white text-white text-xs sm:text-sm font-medium transition-colors">
+                Buy
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-8 rounded-2xl overflow-hidden img-zoom-container h-64 sm:h-72">
+            <img
+              src="https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=1200&q=85"
+              alt="iPhone Pro Camera System"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x600/000000/FFFFFF?text=iPhone'"
+            />
+          </div>
+        </article>
+
+        <!-- 2. MacBook (Light Pure White Card) -->
+        <article class="reveal-on-scroll group relative rounded-[28px] overflow-hidden bg-white text-[#1D1D1F] p-8 sm:p-10 flex flex-col justify-between min-h-[520px] shadow-sm border border-black/5">
+          <div class="relative z-10 text-center max-w-md mx-auto">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#0071E3] font-semibold">Apple Silicon</span>
+            <h3 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tightApple">MacBook</h3>
+            <p class="mt-2 text-sm sm:text-base text-[#6E6E73]">
+              Phenomenal M-series speed, Liquid Retina XDR brilliance, and whisper-quiet efficiency.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button onclick="openProductModal('macbook-pro-16')" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium transition-colors">
+                Product Details
+              </button>
+              <button onclick="configureProduct('macbook-pro-16')" class="px-5 py-2.5 rounded-full border border-[#1D1D1F]/20 hover:border-[#1D1D1F] text-[#1D1D1F] text-xs sm:text-sm font-medium transition-colors">
+                Buy
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-8 rounded-2xl overflow-hidden img-zoom-container h-64 sm:h-72">
+            <img
+              src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=85"
+              alt="MacBook Pro Workspace"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x600/FFFFFF/1D1D1F?text=MacBook'"
+            />
+          </div>
+        </article>
+
+        <!-- 3. iPad (Light Pure White Card) -->
+        <article class="reveal-on-scroll group relative rounded-[28px] overflow-hidden bg-white text-[#1D1D1F] p-8 sm:p-10 flex flex-col justify-between min-h-[520px] shadow-sm border border-black/5">
+          <div class="relative z-10 text-center max-w-md mx-auto">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#0071E3] font-semibold">Thinpossible</span>
+            <h3 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tightApple">iPad</h3>
+            <p class="mt-2 text-sm sm:text-base text-[#6E6E73]">
+              Ultra Retina XDR display paired with Apple Pencil precision for boundless studio workflows.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button onclick="openProductModal('ipad-pro-13')" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium transition-colors">
+                Product Details
+              </button>
+              <button onclick="configureProduct('ipad-pro-13')" class="px-5 py-2.5 rounded-full border border-[#1D1D1F]/20 hover:border-[#1D1D1F] text-[#1D1D1F] text-xs sm:text-sm font-medium transition-colors">
+                Buy
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-8 rounded-2xl overflow-hidden img-zoom-container h-64 sm:h-72">
+            <img
+              src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=85"
+              alt="iPad Pro Creative Canvas"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x600/FFFFFF/1D1D1F?text=iPad'"
+            />
+          </div>
+        </article>
+
+        <!-- 4. Apple Watch (Dark Cinematic Card) -->
+        <article class="reveal-on-scroll group relative rounded-[28px] overflow-hidden bg-black text-white p-8 sm:p-10 flex flex-col justify-between min-h-[520px] shadow-xl">
+          <div class="relative z-10 text-center max-w-md mx-auto">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#86868B]">Next-Level Adventure</span>
+            <h3 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tightApple">Apple Watch</h3>
+            <p class="mt-2 text-sm sm:text-base text-[#A1A1A6]">
+              Advanced health sensors, rugged titanium architecture, and intelligent fitness insights on your wrist.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button onclick="openProductModal('apple-watch-ultra-2')" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium transition-colors">
+                Product Details
+              </button>
+              <button onclick="configureProduct('apple-watch-ultra-2')" class="px-5 py-2.5 rounded-full border border-white/25 hover:border-white text-white text-xs sm:text-sm font-medium transition-colors">
+                Buy
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-8 rounded-2xl overflow-hidden img-zoom-container h-64 sm:h-72">
+            <img
+              src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=1200&q=85"
+              alt="Apple Watch on Wrist"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x600/000000/FFFFFF?text=Apple+Watch'"
+            />
+          </div>
+        </article>
+
+        <!-- 5. AirPods (Dark Cinematic Card) -->
+        <article class="reveal-on-scroll group relative rounded-[28px] overflow-hidden bg-[#1D1D1F] text-white p-8 sm:p-10 flex flex-col justify-between min-h-[520px] shadow-xl">
+          <div class="relative z-10 text-center max-w-md mx-auto">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#86868B]">Adaptive Audio</span>
+            <h3 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tightApple">AirPods</h3>
+            <p class="mt-2 text-sm sm:text-base text-[#A1A1A6]">
+              Personalized Spatial Audio, studio-grade Active Noise Cancellation, and effortless device switching.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button onclick="openProductModal('airpods-max')" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium transition-colors">
+                Product Details
+              </button>
+              <button onclick="configureProduct('airpods-max')" class="px-5 py-2.5 rounded-full border border-white/25 hover:border-white text-white text-xs sm:text-sm font-medium transition-colors">
+                Buy
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-8 rounded-2xl overflow-hidden img-zoom-container h-64 sm:h-72">
+            <img
+              src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=85"
+              alt="AirPods Wireless Audio"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x600/1D1D1F/FFFFFF?text=AirPods'"
+            />
+          </div>
+        </article>
+
+        <!-- 6. Apple Vision Pro (Light Pure White Card) -->
+        <article class="reveal-on-scroll group relative rounded-[28px] overflow-hidden bg-white text-[#1D1D1F] p-8 sm:p-10 flex flex-col justify-between min-h-[520px] shadow-sm border border-black/5">
+          <div class="relative z-10 text-center max-w-md mx-auto">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#0071E3] font-semibold">Spatial Computing</span>
+            <h3 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tightApple">Apple Vision Pro</h3>
+            <p class="mt-2 text-sm sm:text-base text-[#6E6E73]">
+              Seamlessly blends digital content with your physical space using eyes, hands, and voice.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button onclick="openProductModal('apple-vision-pro')" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium transition-colors">
+                Product Details
+              </button>
+              <button onclick="configureProduct('apple-vision-pro')" class="px-5 py-2.5 rounded-full border border-[#1D1D1F]/20 hover:border-[#1D1D1F] text-[#1D1D1F] text-xs sm:text-sm font-medium transition-colors">
+                Buy
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-8 rounded-2xl overflow-hidden img-zoom-container h-64 sm:h-72">
+            <img
+              src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=85"
+              alt="Spatial Computing Headset"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x600/FFFFFF/1D1D1F?text=Apple+Vision+Pro'"
+            />
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. IPHONE SHOWCASE ("iPhone. A New Perspective.")                     -->
+  <!-- ===================================================================== -->
+  <section id="iphone-showcase" class="py-24 sm:py-32 bg-black text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto reveal-on-scroll">
+        <span class="text-xs uppercase tracking-[0.24em] text-[#86868B] font-medium">Titanium Edition</span>
+        <h2 class="mt-3 text-4xl sm:text-6xl font-semibold tracking-tightApple">
+          iPhone. A New Perspective.
+        </h2>
+        <p class="mt-4 text-lg text-[#A1A1A6]">
+          Explore precision-milled titanium finishes, camera optics, and verified hardware architecture.
+        </p>
+
+        <!-- Interactive Model Selector Pills -->
+        <div class="mt-8 inline-flex p-1.5 rounded-full bg-[#1D1D1F] border border-white/10" role="tablist" aria-label="iPhone Model Selector">
+          <button onclick="selectIphoneModel('16promax')" id="iphone-tab-16promax" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-black transition-all">
+            iPhone 16 Pro Max
+          </button>
+          <button onclick="selectIphoneModel('16pro')" id="iphone-tab-16pro" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium text-[#A1A1A6] hover:text-white transition-all">
+            iPhone 16 Pro
+          </button>
+          <button onclick="selectIphoneModel('16')" id="iphone-tab-16" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium text-[#A1A1A6] hover:text-white transition-all">
+            iPhone 16
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Interactive Showcase Grid -->
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-on-scroll">
+        <!-- Left/Center Interactive Visual Stage (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="relative rounded-[32px] overflow-hidden bg-[#111113] border border-white/10 shadow-2xl">
+            <img
+              id="iphone-stage-img"
+              src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1400&q=85"
+              alt="iPhone Showcase View"
+              class="crossfade-img w-full h-[380px] sm:h-[480px] object-cover"
+              onerror="this.src='https://placehold.co/1200x800/111113/FFFFFF?text=iPhone+Pro'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            
+            <!-- Gallery View Switcher (Back / Front / Camera Detail) -->
+            <div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex gap-2 bg-black/70 backdrop-blur-md p-1.5 rounded-full border border-white/15">
+                <button onclick="selectIphoneView('back')" id="iphone-view-back" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-black transition-all">
+                  Titanium Rear
+                </button>
+                <button onclick="selectIphoneView('front')" id="iphone-view-front" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#D2D2D7] hover:text-white transition-all">
+                  Super Retina Display
+                </button>
+                <button onclick="selectIphoneView('camera')" id="iphone-view-camera" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#D2D2D7] hover:text-white transition-all">
+                  Pro Camera Optics
+                </button>
+              </div>
+              <span id="iphone-color-label" class="text-xs font-medium text-[#D2D2D7] bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+                Natural Titanium
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Color Swatches & Verified Specifications (5 cols) -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <h3 id="iphone-model-title" class="text-3xl sm:text-4xl font-semibold tracking-tightApple">
+              iPhone 16 Pro Max
+            </h3>
+            <p id="iphone-model-tagline" class="mt-2 text-base text-[#A1A1A6]">
+              The largest iPhone display ever with ultra-thin borders and Grade 5 titanium design.
+            </p>
+          </div>
+
+          <!-- Finish Color Swatches -->
+          <div>
+            <p class="text-xs uppercase tracking-wider text-[#86868B] font-semibold mb-3">Select Finish</p>
+            <div id="iphone-swatches" class="flex items-center gap-4">
+              <button onclick="selectIphoneColor('Natural Titanium', '#BEB8AE', 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1400&q=85')" class="swatch-btn active w-8 h-8 rounded-full border border-white/30" style="background-color: #BEB8AE;" aria-label="Natural Titanium"></button>
+              <button onclick="selectIphoneColor('Desert Titanium', '#C5A894', 'https://images.unsplash.com/photo-1726587912121-ea21fcc57ff8?auto=format&fit=crop&w=1400&q=85')" class="swatch-btn w-8 h-8 rounded-full border border-white/30" style="background-color: #C5A894;" aria-label="Desert Titanium"></button>
+              <button onclick="selectIphoneColor('White Titanium', '#F2F1ED', 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1400&q=85')" class="swatch-btn w-8 h-8 rounded-full border border-white/30" style="background-color: #F2F1ED;" aria-label="White Titanium"></button>
+              <button onclick="selectIphoneColor('Black Titanium', '#2C2C2E', 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=1400&q=85')" class="swatch-btn w-8 h-8 rounded-full border border-white/30" style="background-color: #2C2C2E;" aria-label="Black Titanium"></button>
+            </div>
+          </div>
+
+          <!-- Verified Technical Highlights -->
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
+            <div class="p-4 rounded-2xl bg-[#1D1D1F]/80 border border-white/5">
+              <p class="text-xs text-[#86868B]">Display</p>
+              <p id="iphone-spec-display" class="mt-1 text-sm font-semibold text-white">6.9" Super Retina XDR</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#1D1D1F]/80 border border-white/5">
+              <p class="text-xs text-[#86868B]">Chip</p>
+              <p id="iphone-spec-chip" class="mt-1 text-sm font-semibold text-white">A18 Pro Chip</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#1D1D1F]/80 border border-white/5">
+              <p class="text-xs text-[#86868B]">Camera System</p>
+              <p id="iphone-spec-camera" class="mt-1 text-sm font-semibold text-white">48MP Fusion + 5x Telephoto</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#1D1D1F]/80 border border-white/5">
+              <p class="text-xs text-[#86868B]">Connector</p>
+              <p id="iphone-spec-port" class="mt-1 text-sm font-semibold text-white">USB-C (USB 3 speeds)</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button id="iphone-configure-cta" onclick="configureProduct('iphone-16-pro-max')" class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors">
+              Configure &amp; Buy
+            </button>
+            <button id="iphone-details-cta" onclick="openProductModal('iphone-16-pro-max')" class="px-6 py-3 rounded-full border border-white/20 hover:border-white text-white text-sm font-medium transition-colors">
+              Full Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MACBOOK SHOWCASE ("Power Meets Elegance.")                         -->
+  <!-- ===================================================================== -->
+  <section id="macbook-showcase" class="py-24 sm:py-32 bg-[#1D1D1F] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal-on-scroll">
+        <!-- Left Copy & Finish Switcher -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">MacBook Pro</span>
+          <h2 class="text-4xl sm:text-6xl font-semibold tracking-tightApple leading-tight">
+            Power Meets Elegance.
+          </h2>
+          <p class="text-base sm:text-lg text-[#A1A1A6] leading-relaxed">
+            Built for demanding creative and engineering workflows. Featuring Liquid Retina XDR displays, unified memory architecture, and a precision-machined 100% recycled aluminum enclosure.
+          </p>
+
+          <!-- Finish Switcher -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between max-w-xs mb-3">
+              <span class="text-xs uppercase tracking-wider text-[#86868B] font-semibold">Enclosure Finish</span>
+              <span id="mac-finish-label" class="text-xs font-medium text-white">Space Black</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <button onclick="selectMacFinish('Space Black', 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1400&q=85')" id="mac-swatch-black" class="swatch-btn active w-8 h-8 rounded-full border border-white/30 bg-[#272729]" aria-label="Space Black"></button>
+              <button onclick="selectMacFinish('Silver', 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1400&q=85')" id="mac-swatch-silver" class="swatch-btn w-8 h-8 rounded-full border border-white/30 bg-[#D8D9DD]" aria-label="Silver"></button>
+            </div>
+          </div>
+
+          <!-- Key Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+            <div>
+              <p class="text-2xl sm:text-3xl font-semibold text-white">16.2"</p>
+              <p class="text-xs text-[#86868B] mt-1">Liquid Retina XDR</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-semibold text-white">1,600</p>
+              <p class="text-xs text-[#86868B] mt-1">Nits Peak HDR</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-semibold text-white">6-Speaker</p>
+              <p class="text-xs text-[#86868B] mt-1">Spatial Audio</p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="configureProduct('macbook-pro-16')" class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors">
+              Configure MacBook Pro
+            </button>
+            <button onclick="openProductModal('macbook-pro-16')" class="px-6 py-3 rounded-full border border-white/20 hover:border-white text-white text-sm font-medium transition-colors">
+              View Specs
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Cinematic Workspace Photography -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-[28px] overflow-hidden border border-white/10 bg-black shadow-2xl">
+            <img
+              id="macbook-stage-img"
+              src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1400&q=85"
+              alt="MacBook Pro Minimalist Studio Setup"
+              class="crossfade-img w-full h-[360px] sm:h-[440px] object-cover"
+              onerror="this.src='https://placehold.co/1200x800/1D1D1F/FFFFFF?text=MacBook+Pro'"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl overflow-hidden border border-white/10 h-36 sm:h-44 img-zoom-container">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+                alt="Developer Workstation Display"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/600x400/1D1D1F/FFFFFF?text=Display'"
+              />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-white/10 h-36 sm:h-44 img-zoom-container">
+              <img
+                src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80"
+                alt="Sleek Aluminum Chassis Detail"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/600x400/1D1D1F/FFFFFF?text=Precision+Craft'"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. IPAD SHOWCASE ("Creativity Without Limits.")                       -->
+  <!-- ===================================================================== -->
+  <section id="ipad-showcase" class="py-24 sm:py-32 bg-white text-[#1D1D1F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+        <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">iPad Pro &amp; Apple Pencil</span>
+        <h2 class="mt-3 text-4xl sm:text-6xl font-semibold tracking-tightApple">
+          Creativity Without Limits.
+        </h2>
+        <p class="mt-4 text-lg text-[#6E6E73]">
+          An impossibly thin studio canvas with Tandem OLED brightness and pixel-accurate stylus response.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-on-scroll">
+        <!-- Main Creative Workspace Visual -->
+        <div class="lg:col-span-8 rounded-[32px] overflow-hidden bg-[#F5F5F7] border border-black/5 flex flex-col justify-between">
+          <div class="img-zoom-container h-[340px] sm:h-[460px]">
+            <img
+              src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1400&q=85"
+              alt="iPad Pro Creative Workspace"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/1200x800/F5F5F7/1D1D1F?text=iPad+Pro'"
+            />
+          </div>
+          <div class="p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+            <div>
+              <h3 class="text-2xl font-semibold tracking-tightApple">Ultra Retina XDR Display</h3>
+              <p class="text-sm text-[#6E6E73] mt-1 max-w-lg">
+                Extreme dynamic range, ProMotion adaptive 120Hz refresh rate, and reference-grade color accuracy for illustrators and editors.
+              </p>
+            </div>
+            <button onclick="configureProduct('ipad-pro-13')" class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors">
+              Configure iPad Pro
+            </button>
+          </div>
+        </div>
+
+        <!-- Side Apple Pencil & Studio Card -->
+        <div class="lg:col-span-4 rounded-[32px] overflow-hidden bg-[#F5F5F7] border border-black/5 p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white text-xs font-semibold text-[#1D1D1F] shadow-sm">
+              Apple Pencil Pro
+            </span>
+            <h3 class="mt-4 text-2xl sm:text-3xl font-semibold tracking-tightApple">
+              Precision down to the single pixel.
+            </h3>
+            <p class="mt-3 text-sm text-[#6E6E73] leading-relaxed">
+              Squeeze, barrel roll, and tactile haptic feedback bring natural intuition to sketching, 3D sculpting, and note-taking.
+            </p>
+          </div>
+
+          <div class="my-6 rounded-2xl overflow-hidden h-52 img-zoom-container bg-white">
+            <img
+              src="https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=900&q=85"
+              alt="iPad and Stylus Sketching"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/600x400/FFFFFF/1D1D1F?text=Apple+Pencil'"
+            />
+          </div>
+
+          <button onclick="openProductModal('ipad-pro-13')" class="w-full py-3 rounded-full border border-[#1D1D1F]/20 hover:border-[#1D1D1F] text-sm font-medium text-[#1D1D1F] transition-colors">
+            Explore iPad Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. APPLE WATCH & AIRPODS SHOWCASE                                     -->
+  <!-- ===================================================================== -->
+  <section id="watch-airpods" class="py-24 sm:py-32 bg-[#F5F5F7] text-[#1D1D1F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Apple Watch Showcase Card -->
+      <div class="reveal-on-scroll rounded-[32px] overflow-hidden bg-black text-white grid grid-cols-1 lg:grid-cols-12 items-center shadow-xl">
+        <div class="lg:col-span-6 p-8 sm:p-14 space-y-6">
+          <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">Apple Watch Ultra 2</span>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-tightApple">
+            Engineered for Endurance.
+          </h2>
+          <p class="text-base text-[#A1A1A6] leading-relaxed">
+            Corrosion-resistant 49mm titanium case, sapphire front crystal, dual-frequency GPS, and up to 36 hours of normal use.
+          </p>
+
+          <!-- Case Finish Selector -->
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs uppercase tracking-wider text-[#86868B]">Case Finish:</span>
+              <span id="watch-finish-label" class="text-xs font-medium text-white">Natural Titanium</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="selectWatchFinish('Natural Titanium', 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=1200&q=85')" class="swatch-btn active w-7 h-7 rounded-full border border-white/30 bg-[#C2BCB2]" aria-label="Natural Titanium Watch"></button>
+              <button onclick="selectWatchFinish('Satin Black Titanium', 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=85')" class="swatch-btn w-7 h-7 rounded-full border border-white/30 bg-[#232325]" aria-label="Satin Black Titanium Watch"></button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="configureProduct('apple-watch-ultra-2')" class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors">
+              Configure Watch
+            </button>
+            <button onclick="openProductModal('apple-watch-ultra-2')" class="px-6 py-3 rounded-full border border-white/25 hover:border-white text-white text-sm font-medium transition-colors">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 h-[340px] sm:h-[460px] overflow-hidden">
+          <img
+            id="watch-stage-img"
+            src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=1200&q=85"
+            alt="Apple Watch Wearable Showcase"
+            class="crossfade-img w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/900x700/000000/FFFFFF?text=Apple+Watch'"
+          />
+        </div>
+      </div>
+
+      <!-- AirPods Showcase Card -->
+      <div class="reveal-on-scroll rounded-[32px] overflow-hidden bg-white text-[#1D1D1F] grid grid-cols-1 lg:grid-cols-12 items-center shadow-sm border border-black/5">
+        <div class="lg:col-span-6 order-2 lg:order-1 h-[340px] sm:h-[460px] relative overflow-hidden">
+          <img
+            id="airpods-stage-img"
+            src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=85"
+            alt="AirPods Acoustic Showcase"
+            class="crossfade-img w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/900x700/FFFFFF/1D1D1F?text=AirPods'"
+          />
+          <!-- Interactive Gallery Switcher -->
+          <div class="absolute bottom-4 left-4 flex gap-2 bg-white/85 backdrop-blur-md p-1.5 rounded-full border border-black/10">
+            <button onclick="selectAirpodsGallery('in-ear', 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=85')" id="airpods-gal-in-ear" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1D1D1F] text-white transition-all">
+              AirPods Pro
+            </button>
+            <button onclick="selectAirpodsGallery('over-ear', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85')" id="airpods-gal-over-ear" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-all">
+              AirPods Max
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 p-8 sm:p-14 space-y-6">
+          <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">Spatial Sound</span>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-tightApple">
+            Pure Acoustic Immersion.
+          </h2>
+          <p class="text-base text-[#6E6E73] leading-relaxed">
+            Custom-built drivers and computational audio deliver crystal-clear highs, rich bass, and dynamic head-tracking Spatial Audio.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="configureProduct('airpods-max')" class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors">
+              Configure AirPods
+            </button>
+            <button onclick="openProductModal('airpods-pro-2')" class="px-6 py-3 rounded-full border border-[#1D1D1F]/20 hover:border-[#1D1D1F] text-[#1D1D1F] text-sm font-medium transition-colors">
+              Compare Audio
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. INTERACTIVE PRODUCT CONFIGURATOR ("Make It Yours.")                -->
+  <!-- ===================================================================== -->
+  <section id="configurator" class="py-24 sm:py-32 bg-white text-[#1D1D1F] border-t border-black/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+        <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">Interactive Studio</span>
+        <h2 class="mt-3 text-4xl sm:text-6xl font-semibold tracking-tightApple">
+          Make It Yours.
+        </h2>
+        <p class="mt-4 text-lg text-[#6E6E73]">
+          Customize your model, finish, and storage capacity with real-time pricing in UZS.
+        </p>
+      </div>
+
+      <div class="reveal-on-scroll rounded-[32px] bg-[#F5F5F7] border border-black/5 p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Left Live Visual Preview Stage (6 cols) -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-[24px] overflow-hidden bg-white border border-black/5 shadow-md">
+              <img
+                id="cfg-preview-img"
+                src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=85"
+                alt="Configured Device Preview"
+                class="crossfade-img w-full h-[320px] sm:h-[420px] object-cover"
+                onerror="this.src='https://placehold.co/900x700/FFFFFF/1D1D1F?text=Configured+Device'"
+              />
+              <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-medium">
+                Live Studio Preview
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md rounded-2xl p-4 border border-black/5 flex items-center justify-between">
+                <div>
+                  <p id="cfg-summary-title" class="text-sm font-semibold text-[#1D1D1F]">iPhone 16 Pro Max</p>
+                  <p id="cfg-summary-subtitle" class="text-xs text-[#6E6E73]">Natural Titanium • 256GB</p>
+                </div>
+                <span id="cfg-summary-badge" class="px-3 py-1 rounded-full bg-[#0071E3]/10 text-[#0071E3] text-xs font-semibold">
+                  In Stock
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Controls (6 cols) -->
+          <div class="lg:col-span-6 space-y-7">
+            
+            <!-- Step 1: Select Model -->
+            <div>
+              <label for="cfg-model-select" class="block text-xs uppercase tracking-wider text-[#6E6E73] font-semibold mb-2.5">
+                1. Choose Device Model
+              </label>
+              <select id="cfg-model-select" onchange="handleConfigModelChange()" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-black/15 text-sm sm:text-base font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] transition-colors">
+                <!-- Populated dynamically via JS -->
+              </select>
+            </div>
+
+            <!-- Step 2: Select Color Finish -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs uppercase tracking-wider text-[#6E6E73] font-semibold">2. Choose Finish</span>
+                <span id="cfg-color-name" class="text-xs font-semibold text-[#1D1D1F]">Natural Titanium</span>
+              </div>
+              <div id="cfg-color-options" class="flex flex-wrap gap-3.5">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+
+            <!-- Step 3: Select Storage / Tier -->
+            <div id="cfg-storage-wrapper">
+              <span class="block text-xs uppercase tracking-wider text-[#6E6E73] font-semibold mb-2.5">
+                3. Choose Storage Capacity
+              </span>
+              <div id="cfg-storage-options" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+
+            <!-- Estimated Price & Action Controls -->
+            <div class="pt-6 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-[#6E6E73] block">Estimated Total</span>
+                <span id="cfg-price-display" class="text-2xl sm:text-3xl font-bold tracking-tightApple text-[#1D1D1F]">
+                  18 500 000 UZS
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button onclick="resetConfigurator()" class="px-4 py-3 rounded-full border border-black/15 hover:border-black text-xs sm:text-sm font-medium text-[#1D1D1F] transition-colors">
+                  Reset
+                </button>
+                <button onclick="addConfiguredToCart()" class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>Add to Bag</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. PRODUCT CATALOG ("Discover Your Next Device.")                     -->
+  <!-- ===================================================================== -->
+  <section id="catalog" class="py-24 sm:py-32 bg-[#F5F5F7] text-[#1D1D1F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header + Category Filter Bar -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">Full Collection</span>
+          <h2 class="mt-2 text-4xl sm:text-5xl font-semibold tracking-tightApple">
+            Discover Your Next Device.
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills & Favorites Toggle -->
+        <div class="flex flex-wrap items-center gap-2" id="catalog-filters">
+          <button onclick="setCatalogFilter('All')" data-filter="All" class="filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#1D1D1F] text-white transition-all">
+            All
+          </button>
+          <button onclick="setCatalogFilter('iPhone')" data-filter="iPhone" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all">
+            iPhone
+          </button>
+          <button onclick="setCatalogFilter('Mac')" data-filter="Mac" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all">
+            Mac
+          </button>
+          <button onclick="setCatalogFilter('iPad')" data-filter="iPad" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all">
+            iPad
+          </button>
+          <button onclick="setCatalogFilter('Watch')" data-filter="Watch" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all">
+            Watch
+          </button>
+          <button onclick="setCatalogFilter('AirPods')" data-filter="AirPods" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all">
+            AirPods
+          </button>
+          <button onclick="setCatalogFilter('Vision')" data-filter="Vision" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all">
+            Vision
+          </button>
+          <button onclick="setCatalogFilter('Favorites')" data-filter="Favorites" id="filter-favorites-btn" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all inline-flex items-center gap-1.5">
+            <i data-lucide="heart" class="w-3.5 h-3.5 text-red-500"></i>
+            <span>Favorites</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+      <!-- Empty Favorites State -->
+      <div id="catalog-empty-state" class="hidden text-center py-20 bg-white rounded-[28px] border border-black/5">
+        <i data-lucide="heart-off" class="w-10 h-10 mx-auto text-[#86868B] mb-3"></i>
+        <h3 class="text-xl font-semibold text-[#1D1D1F]">No saved favorites yet</h3>
+        <p class="text-sm text-[#6E6E73] mt-1">Tap the heart icon on any device card to save it here.</p>
+        <button onclick="setCatalogFilter('All')" class="mt-5 px-5 py-2.5 rounded-full bg-[#0071E3] text-white text-xs font-medium">
+          Show All Devices
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 11. APPLE ECOSYSTEM ("Everything Works Together.")                    -->
+  <!-- ===================================================================== -->
+  <section id="ecosystem" class="py-24 sm:py-32 bg-black text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+        <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">Continuity</span>
+        <h2 class="mt-3 text-4xl sm:text-6xl font-semibold tracking-tightApple">
+          Everything Works Together.
+        </h2>
+        <p class="mt-4 text-lg text-[#A1A1A6]">
+          Start a sketch on iPad, refine it on MacBook, answer calls from Apple Watch, and switch audio seamlessly with AirPods.
+        </p>
+      </div>
+
+      <!-- Ecosystem Interconnected Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
+        
+        <!-- Card 1: Mac + iPhone -->
+        <div class="md:col-span-2 rounded-[28px] bg-[#1D1D1F] border border-white/10 overflow-hidden flex flex-col justify-between">
+          <div class="p-8 sm:p-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs text-[#D2D2D7] mb-4">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#0071E3]"></i>
+              <span>+</span>
+              <i data-lucide="laptop" class="w-3.5 h-3.5 text-[#0071E3]"></i>
+              <span>Handoff &amp; Universal Clipboard</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-tightApple">
+              Copy on iPhone. Paste on Mac.
+            </h3>
+            <p class="mt-2 text-sm sm:text-base text-[#A1A1A6] max-w-xl">
+              Capture a photo or copy text on your iPhone and immediately paste it into your MacBook document over encrypted local Continuity.
+            </p>
+          </div>
+          <div class="h-64 sm:h-72 img-zoom-container">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85"
+              alt="Connected Apple Devices on Desk"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/1200x600/1D1D1F/FFFFFF?text=Connected+Ecosystem'"
+            />
+          </div>
+        </div>
+
+        <!-- Card 2: iPad Sidecar -->
+        <div class="rounded-[28px] bg-[#1D1D1F] border border-white/10 overflow-hidden flex flex-col justify-between">
+          <div class="p-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs text-[#D2D2D7] mb-4">
+              <i data-lucide="tablet" class="w-3.5 h-3.5 text-[#0071E3]"></i>
+              <span>Sidecar</span>
+            </div>
+            <h3 class="text-2xl font-semibold tracking-tightApple">
+              Extend your workspace with iPad.
+            </h3>
+            <p class="mt-2 text-sm text-[#A1A1A6]">
+              Use iPad as a precision secondary display or drawing tablet for Mac applications.
+            </p>
+          </div>
+          <div class="h-64 img-zoom-container">
+            <img
+              src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=900&q=85"
+              alt="iPad and MacBook Multi-Screen Setup"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/700x600/1D1D1F/FFFFFF?text=iPad+Sidecar'"
+            />
+          </div>
+        </div>
+
+        <!-- Card 3: Apple Watch Unlock -->
+        <div class="rounded-[28px] bg-[#1D1D1F] border border-white/10 p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-[#0071E3]/15 text-[#0071E3] flex items-center justify-center mb-5">
+              <i data-lucide="watch" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-semibold">Auto Unlock with Apple Watch</h3>
+            <p class="mt-2 text-sm text-[#A1A1A6] leading-relaxed">
+              Walk up to your MacBook wearing your Apple Watch and wake directly into your workspace without typing a password.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-[#86868B]">
+            Proximity-verified secure authentication
+          </div>
+        </div>
+
+        <!-- Card 4: AirPods Automatic Switching -->
+        <div class="rounded-[28px] bg-[#1D1D1F] border border-white/10 p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-[#0071E3]/15 text-[#0071E3] flex items-center justify-center mb-5">
+              <i data-lucide="headphones" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-semibold">Effortless Audio Switching</h3>
+            <p class="mt-2 text-sm text-[#A1A1A6] leading-relaxed">
+              Listening to music on Mac and receive a call on iPhone? AirPods automatically transition your audio stream.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-[#86868B]">
+            Instant iCloud device pairing
+          </div>
+        </div>
+
+        <!-- Card 5: AirDrop -->
+        <div class="rounded-[28px] bg-[#1D1D1F] border border-white/10 p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-[#0071E3]/15 text-[#0071E3] flex items-center justify-center mb-5">
+              <i data-lucide="share-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-semibold">Instant AirDrop Transfer</h3>
+            <p class="mt-2 text-sm text-[#A1A1A6] leading-relaxed">
+              Send uncompressed ProRAW photos, 4K ProRes videos, and large project archives between nearby devices in seconds.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-[#86868B]">
+            Peer-to-peer encrypted transfer
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 12. CONTACT & SUPPORT SECTION ("Discover What's Next.")               -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-24 sm:py-32 bg-white text-[#1D1D1F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16 reveal-on-scroll">
+        <span class="text-xs uppercase tracking-[0.24em] text-[#0071E3] font-semibold">Concierge &amp; Updates</span>
+        <h2 class="mt-3 text-4xl sm:text-6xl font-semibold tracking-tightApple">
+          Discover What’s Next.
+        </h2>
+        <p class="mt-4 text-lg text-[#6E6E73]">
+          Have questions about this educational showcase or want to test the interactive inquiry experience? Reach out below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 reveal-on-scroll">
+        
+        <!-- Left Support & Info Cards (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="p-6 rounded-[24px] bg-[#F5F5F7] border border-black/5">
+            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#0071E3] shadow-sm mb-4">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Product Specialists (Demo)</h3>
+            <p class="mt-1.5 text-sm text-[#6E6E73] leading-relaxed">
+              Explore device comparisons, UZS configuration estimates, and interactive catalog features built for this educational web concept.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-[24px] bg-[#F5F5F7] border border-black/5">
+            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#0071E3] shadow-sm mb-4">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Educational Concept Notice</h3>
+            <p class="mt-1.5 text-sm text-[#6E6E73] leading-relaxed">
+              This project is an independent UI/UX engineering showcase. No real payments are processed and no official Apple corporate channels are represented.
+            </p>
+          </div>
+
+          <!-- Placeholder Social Links -->
+          <div class="p-6 rounded-[24px] bg-[#F5F5F7] border border-black/5 flex items-center justify-between">
+            <span class="text-sm font-medium text-[#1D1D1F]">Follow Showcase Updates</span>
+            <div class="flex items-center gap-2">
+              <a href="#contact" onclick="showToast('Social preview link (Educational Demo)')" class="w-9 h-9 rounded-full bg-white hover:bg-[#1D1D1F] hover:text-white flex items-center justify-center transition-colors" aria-label="Twitter Placeholder">
+                <i data-lucide="twitter" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" onclick="showToast('Social preview link (Educational Demo)')" class="w-9 h-9 rounded-full bg-white hover:bg-[#1D1D1F] hover:text-white flex items-center justify-center transition-colors" aria-label="Instagram Placeholder">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" onclick="showToast('Social preview link (Educational Demo)')" class="w-9 h-9 rounded-full bg-white hover:bg-[#1D1D1F] hover:text-white flex items-center justify-center transition-colors" aria-label="YouTube Placeholder">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Contact Form (7 cols) -->
+        <div class="lg:col-span-7 rounded-[28px] bg-[#F5F5F7] border border-black/5 p-8 sm:p-10">
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73] mb-2">Full Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  required
+                  placeholder="Alex Karimov"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-black/10 text-sm focus:outline-none focus:border-[#0071E3]"
+                />
+              </div>
+              <div>
+                <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73] mb-2">Email Address</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  required
+                  placeholder="name@example.com"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-black/10 text-sm focus:outline-none focus:border-[#0071E3]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-topic" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73] mb-2">Topic</label>
+              <select
+                id="contact-topic"
+                class="w-full px-4 py-3.5 rounded-2xl bg-white border border-black/10 text-sm focus:outline-none focus:border-[#0071E3]"
+              >
+                <option value="Product Inquiry">Product Configuration Inquiry</option>
+                <option value="Ecosystem Demo">Apple Ecosystem Presentation</option>
+                <option value="Educational Feedback">Educational Concept Feedback</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73] mb-2">Message</label>
+              <textarea
+                id="contact-message"
+                rows="4"
+                required
+                placeholder="Tell us which device you would like to explore..."
+                class="w-full px-4 py-3.5 rounded-2xl bg-white border border-black/10 text-sm focus:outline-none focus:border-[#0071E3]"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <span class="text-xs text-[#86868B]">Demo form — instant interactive response.</span>
+              <button type="submit" class="px-7 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors">
+                Send Message
+              </button>
+            </div>
+          </form>
+
+          <!-- Form Success Banner -->
+          <div id="contact-success" class="hidden mt-6 p-5 rounded-2xl bg-white border border-[#0071E3]/30 flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-[#0071E3] shrink-0 mt-0.5"></i>
+            <div>
+              <h4 class="text-sm font-semibold text-[#1D1D1F]">Message Received (Demo)</h4>
+              <p class="text-xs text-[#6E6E73] mt-1">
+                Thank you for exploring this Apple-inspired educational showcase. Your inquiry has been logged in the demo interface.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 13. MINIMALIST FOOTER                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#F5F5F7] text-[#6E6E73] border-t border-black/10 pt-14 pb-12 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Educational Disclaimer Note -->
+      <div class="pb-8 border-b border-black/10 leading-relaxed">
+        <p>
+          <strong class="text-[#1D1D1F]">Educational Project Disclaimer:</strong> This website is an independent educational concept created for UI/UX and web development demonstration purposes. It is not affiliated with, endorsed by, or connected to Apple Inc. All product names, trademarks, and brand references belong to their respective owners. Prices shown in UZS are illustrative demo values.
+        </p>
+      </div>
+
+      <!-- Footer Columns -->
+      <div class="py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 border-b border-black/10">
+        <div>
+          <h4 class="font-semibold text-[#1D1D1F] mb-3">Shop &amp; Learn</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#universe" class="hover:text-[#1D1D1F] transition-colors">Store Universe</a></li>
+            <li><a href="#iphone-showcase" class="hover:text-[#1D1D1F] transition-colors">iPhone</a></li>
+            <li><a href="#macbook-showcase" class="hover:text-[#1D1D1F] transition-colors">MacBook</a></li>
+            <li><a href="#ipad-showcase" class="hover:text-[#1D1D1F] transition-colors">iPad</a></li>
+            <li><a href="#watch-airpods" class="hover:text-[#1D1D1F] transition-colors">Apple Watch &amp; AirPods</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#1D1D1F] mb-3">Interactive Tools</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#configurator" class="hover:text-[#1D1D1F] transition-colors">Product Configurator</a></li>
+            <li><a href="#catalog" class="hover:text-[#1D1D1F] transition-colors">Device Catalog</a></li>
+            <li><button onclick="jumpToFavorites()" class="hover:text-[#1D1D1F] transition-colors">Saved Favorites</button></li>
+            <li><button onclick="toggleCartDrawer(true)" class="hover:text-[#1D1D1F] transition-colors">Shopping Bag</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#1D1D1F] mb-3">Apple Values</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#ecosystem" class="hover:text-[#1D1D1F] transition-colors">Continuity Ecosystem</a></li>
+            <li><a href="#contact" class="hover:text-[#1D1D1F] transition-colors">Support &amp; Guidance</a></li>
+            <li><button onclick="openLegalModal('privacy')" class="hover:text-[#1D1D1F] transition-colors">Privacy Overview</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#1D1D1F] mb-3">APPLE Concept</h4>
+          <p class="leading-relaxed">
+            Minimalist product storytelling built with semantic HTML5, modern CSS3, and Vanilla JavaScript.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Legal & Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-[#1D1D1F] font-semibold">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.97 1.08.08 2.17-.54 2.84-1.35z"/>
+          </svg>
+          <span>APPLE Showcase Concept</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <button onclick="openLegalModal('privacy')" class="hover:text-[#1D1D1F] transition-colors">Privacy Policy</button>
+          <button onclick="openLegalModal('terms')" class="hover:text-[#1D1D1F] transition-colors">Terms of Use</button>
+          <span>© 2026 Independent Educational Showcase.</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 9. SHOPPING CART DRAWER                                               -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end" onclick="if(event.target === this) toggleCartDrawer(false)">
+    <aside class="cart-panel w-full max-w-md bg-white text-[#1D1D1F] h-full flex flex-col justify-between shadow-2xl" aria-label="Shopping Bag">
+      
+      <!-- Cart Header -->
+      <div class="px-6 py-5 border-b border-black/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-[#1D1D1F]"></i>
+          <h3 class="text-lg font-semibold tracking-tight">Your Bag</h3>
+          <span id="cart-drawer-count" class="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-xs font-semibold text-[#1D1D1F]">0</span>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-[#F5F5F7] transition-colors" aria-label="Close Bag">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Cart Items Body -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Cart Footer Summary & Checkout -->
+      <div id="cart-footer" class="px-6 py-6 bg-[#F5F5F7] border-t border-black/10 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-[#6E6E73]">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">0 UZS</span>
+          </div>
+          <div class="flex justify-between text-[#6E6E73]">
+            <span>Standard Delivery</span>
+            <span class="text-[#1D1D1F] font-medium">Free</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#1D1D1F] pt-2 border-t border-black/10">
+            <span>Total</span>
+            <span id="cart-total">0 UZS</span>
+          </div>
+        </div>
+
+        <button onclick="handleCheckoutDemo()" class="w-full py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold transition-colors shadow-sm">
+          Proceed to Checkout (Demo)
+        </button>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 10. PRODUCT DETAILS MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div id="product-modal-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeProductModal()">
+    <div class="modal-box relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[32px] bg-white text-[#1D1D1F] shadow-2xl border border-black/10">
+      
+      <!-- Close Button -->
+      <button onclick="closeProductModal()" class="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center transition-colors" aria-label="Close Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="product-modal-content" class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CHECKOUT DEMO & LEGAL INFO MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="info-modal-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target === this) closeInfoModal()">
+    <div class="modal-box relative w-full max-w-lg rounded-[28px] bg-white text-[#1D1D1F] p-7 sm:p-8 shadow-2xl">
+      <button onclick="closeInfoModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. VERIFIED DEMO PRODUCT DATABASE (Prices in UZS)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 'iphone-16-pro-max',
+        name: 'iPhone 16 Pro Max',
+        category: 'iPhone',
+        tagline: '6.9-inch Super Retina XDR display. Grade 5 titanium.',
+        description: 'Engineered with aerospace-grade titanium, A18 Pro silicon, and a 48MP Fusion camera system with 5x optical zoom.',
+        basePrice: 18500000,
+        colors: [
+          { name: 'Natural Titanium', hex: '#BEB8AE', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Desert Titanium', hex: '#C5A894', img: 'https://images.unsplash.com/photo-1726587912121-ea21fcc57ff8?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'White Titanium', hex: '#F2F1ED', img: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Black Titanium', hex: '#2C2C2E', img: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [
+          { label: '256GB', delta: 0 },
+          { label: '512GB', delta: 2600000 },
+          { label: '1TB', delta: 5200000 }
+        ],
+        specs: {
+          Display: '6.9" Super Retina XDR OLED with ProMotion',
+          Chip: 'A18 Pro (6-core CPU, 6-core GPU)',
+          Camera: '48MP Fusion, 48MP Ultra Wide, 12MP 5x Telephoto',
+          Material: 'Grade 5 Titanium with Ceramic Shield front'
+        }
+      },
+      {
+        id: 'iphone-16-pro',
+        name: 'iPhone 16 Pro',
+        category: 'iPhone',
+        tagline: '6.3-inch Pro display with Camera Control and A18 Pro.',
+        description: 'Compact Pro ergonomics combined with full-scale Pro camera capabilities and studio-quality four-mic array.',
+        basePrice: 15800000,
+        colors: [
+          { name: 'Desert Titanium', hex: '#C5A894', img: 'https://images.unsplash.com/photo-1726587912121-ea21fcc57ff8?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Natural Titanium', hex: '#BEB8AE', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Black Titanium', hex: '#2C2C2E', img: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [
+          { label: '128GB', delta: 0 },
+          { label: '256GB', delta: 1400000 },
+          { label: '512GB', delta: 3900000 }
+        ],
+        specs: {
+          Display: '6.3" Super Retina XDR OLED with ProMotion',
+          Chip: 'A18 Pro Chip',
+          Camera: '48MP Fusion + 5x Optical Telephoto',
+          Connector: 'USB-C with USB 3 transfer speeds'
+        }
+      },
+      {
+        id: 'macbook-pro-16',
+        name: 'MacBook Pro 16"',
+        category: 'Mac',
+        tagline: 'Liquid Retina XDR display. Built for intensive workflows.',
+        description: 'Unrivaled performance per watt, extreme dynamic range display, and studio-grade connectivity for creators.',
+        basePrice: 32500000,
+        colors: [
+          { name: 'Space Black', hex: '#272729', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Silver', hex: '#D8D9DD', img: 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [
+          { label: '512GB SSD', delta: 0 },
+          { label: '1TB SSD', delta: 3200000 },
+          { label: '2TB SSD', delta: 7800000 }
+        ],
+        specs: {
+          Display: '16.2" Liquid Retina XDR (3456 x 2234)',
+          Architecture: 'Apple Silicon M-Series Pro / Max',
+          Ports: '3x Thunderbolt, HDMI, SDXC, MagSafe 3',
+          Audio: 'Six-speaker sound system with force-cancelling woofers'
+        }
+      },
+      {
+        id: 'macbook-air-15',
+        name: 'MacBook Air 15"',
+        category: 'Mac',
+        tagline: 'Strikingly thin 11.5mm profile with expansive Liquid Retina.',
+        description: 'Silent fanless design crafted from durable aluminum, delivering effortless portability and all-day battery.',
+        basePrice: 17900000,
+        colors: [
+          { name: 'Midnight', hex: '#222834', img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Starlight', hex: '#E3DDD1', img: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Silver', hex: '#D8D9DD', img: 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [
+          { label: '256GB SSD', delta: 0 },
+          { label: '512GB SSD', delta: 2400000 }
+        ],
+        specs: {
+          Display: '15.3" Liquid Retina Display (500 nits)',
+          Design: '11.5mm thin fanless aluminum enclosure',
+          Camera: '1080p FaceTime HD camera',
+          Charging: 'MagSafe 3 + two Thunderbolt ports'
+        }
+      },
+      {
+        id: 'ipad-pro-13',
+        name: 'iPad Pro 13"',
+        category: 'iPad',
+        tagline: 'Ultra Retina XDR Tandem OLED in a 5.1mm thin chassis.',
+        description: 'The thinnest Apple product ever made, engineered for Apple Pencil Pro and Magic Keyboard productivity.',
+        basePrice: 16900000,
+        colors: [
+          { name: 'Space Black', hex: '#262628', img: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Silver', hex: '#DCDCE0', img: 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [
+          { label: '256GB', delta: 0 },
+          { label: '512GB', delta: 2500000 },
+          { label: '1TB', delta: 6500000 }
+        ],
+        specs: {
+          Display: '13" Ultra Retina XDR Tandem OLED',
+          Thickness: '5.1 mm ultra-thin profile',
+          Accessories: 'Supports Apple Pencil Pro & Magic Keyboard',
+          Connectivity: 'Wi-Fi 6E & Thunderbolt / USB 4'
+        }
+      },
+      {
+        id: 'apple-watch-ultra-2',
+        name: 'Apple Watch Ultra 2',
+        category: 'Watch',
+        tagline: '49mm rugged titanium case with precision dual-frequency GPS.',
+        description: 'Built for endurance athletes, divers, and explorers with a 3,000-nit sapphire display and customizable Action button.',
+        basePrice: 10900000,
+        colors: [
+          { name: 'Natural Titanium', hex: '#C2BCB2', img: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Black Titanium', hex: '#232325', img: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [
+          { label: '49mm GPS + Cellular', delta: 0 }
+        ],
+        specs: {
+          Case: '49mm Aerospace-Grade Titanium',
+          Brightness: 'Up to 3,000 nits Always-On Retina',
+          WaterResistance: 'WR100 (recreational diving to 40m)',
+          Navigation: 'Precision dual-frequency L1 and L5 GPS'
+        }
+      },
+      {
+        id: 'airpods-max',
+        name: 'AirPods Max',
+        category: 'AirPods',
+        tagline: 'High-fidelity over-ear audio with Active Noise Cancellation.',
+        description: 'Anodized aluminum cups, breathable knit-mesh canopy, and custom acoustic drivers for immersive Spatial Audio.',
+        basePrice: 7400000,
+        colors: [
+          { name: 'Midnight', hex: '#252830', img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Starlight', hex: '#E5DFD5', img: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=85' },
+          { name: 'Blue', hex: '#5D7B93', img: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [],
+        specs: {
+          Audio: 'Custom Apple-designed dynamic driver',
+          NoiseControl: 'Pro-level Active Noise Cancellation & Transparency',
+          SpatialAudio: 'Personalized Spatial Audio with dynamic head tracking',
+          Charging: 'USB-C charging port'
+        }
+      },
+      {
+        id: 'airpods-pro-2',
+        name: 'AirPods Pro (2nd Gen)',
+        category: 'AirPods',
+        tagline: 'Adaptive Audio, Conversation Awareness, and MagSafe USB-C Case.',
+        description: 'Powered by the H2 chip for intelligent noise cancellation and rich acoustic clarity in a compact wireless fit.',
+        basePrice: 3350000,
+        colors: [
+          { name: 'White', hex: '#F5F5F7', img: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [],
+        specs: {
+          Chip: 'Apple H2 headphone chip',
+          Features: 'Adaptive Audio, Transparency, Conversation Awareness',
+          Case: 'MagSafe Charging Case (USB-C) with Precision Finding',
+          Resistance: 'IP54 dust, sweat, and water resistant'
+        }
+      },
+      {
+        id: 'apple-vision-pro',
+        name: 'Apple Vision Pro',
+        category: 'Vision',
+        tagline: 'Spatial computing powered by micro-OLED displays and visionOS.',
+        description: 'A singular piece of three-dimensionally formed laminated glass meets an aluminum alloy frame for infinite spatial canvases.',
+        basePrice: 46500000,
+        colors: [
+          { name: 'Silver Aluminum', hex: '#D8D8DC', img: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=85' }
+        ],
+        storageOptions: [
+          { label: '256GB', delta: 0 },
+          { label: '512GB', delta: 2800000 },
+          { label: '1TB', delta: 5600000 }
+        ],
+        specs: {
+          Display: '23 million pixels across dual micro-OLED displays',
+          Platform: 'visionOS Spatial Operating System',
+          Input: 'Eye tracking, hand gestures, and voice commands',
+          Audio: 'Spatial Audio pods with audio ray tracing'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    let cart = JSON.parse(localStorage.getItem('apple_demo_cart') || '[]');
+    let favorites = JSON.parse(localStorage.getItem('apple_demo_favs') || '[]');
+    let currentCatalogFilter = 'All';
+
+    // Configurator State
+    let configState = {
+      productId: 'iphone-16-pro-max',
+      colorIndex: 0,
+      storageIndex: 0
+    };
+
+    // Modal State
+    let modalState = {
+      productId: null,
+      colorIndex: 0,
+      storageIndex: 0
+    };
+
+    // iPhone Showcase Interactive State
+    const IPHONE_MODELS_DATA = {
+      '16promax': {
+        id: 'iphone-16-pro-max',
+        title: 'iPhone 16 Pro Max',
+        tagline: 'The largest iPhone display ever with ultra-thin borders and Grade 5 titanium design.',
+        display: '6.9" Super Retina XDR',
+        chip: 'A18 Pro Chip',
+        camera: '48MP Fusion + 5x Telephoto',
+        port: 'USB-C (USB 3 speeds)',
+        views: {
+          back: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1400&q=85',
+          front: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1400&q=85',
+          camera: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=1400&q=85'
+        }
+      },
+      '16pro': {
+        id: 'iphone-16-pro',
+        title: 'iPhone 16 Pro',
+        tagline: 'Compact Pro power with 6.3-inch Super Retina XDR display and Camera Control.',
+        display: '6.3" Super Retina XDR',
+        chip: 'A18 Pro Chip',
+        camera: '48MP Fusion + 5x Telephoto',
+        port: 'USB-C (USB 3 speeds)',
+        views: {
+          back: 'https://images.unsplash.com/photo-1726587912121-ea21fcc57ff8?auto=format&fit=crop&w=1400&q=85',
+          front: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1400&q=85',
+          camera: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=1400&q=85'
+        }
+      },
+      '16': {
+        id: 'iphone-16-pro',
+        title: 'iPhone 16',
+        tagline: 'Aerospace-grade aluminum, Action button, and advanced dual-camera system.',
+        display: '6.1" Super Retina XDR',
+        chip: 'A18 Chip',
+        camera: '48MP Fusion + 12MP Ultra Wide',
+        port: 'USB-C Connector',
+        views: {
+          back: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1400&q=85',
+          front: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1400&q=85',
+          camera: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1400&q=85'
+        }
+      }
+    };
+    let activeIphoneModelKey = '16promax';
+
+    // =========================================================================
+    // 3. UTILITY FUNCTIONS
+    // =========================================================================
+    function formatUZS(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' UZS';
+    }
+
+    function swapImageSmooth(imgEl, newSrc) {
+      if (!imgEl || imgEl.src === newSrc) return;
+      imgEl.classList.add('switching');
+      setTimeout(() => {
+        imgEl.src = newSrc;
+        imgEl.onload = () => imgEl.classList.remove('switching');
+        setTimeout(() => imgEl.classList.remove('switching'), 300);
+      }, 160);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-item';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 4. DEDICATED SHOWCASE INTERACTIONS (iPhone, Mac, Watch, AirPods)
+    // =========================================================================
+    function selectIphoneModel(key) {
+      activeIphoneModelKey = key;
+      const data = IPHONE_MODELS_DATA[key];
+      if (!data) return;
+
+      // Update Tabs
+      ['16promax', '16pro', '16'].forEach(k => {
+        const btn = document.getElementById(`iphone-tab-${k}`);
+        if (k === key) {
+          btn.className = 'px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-black transition-all';
+        } else {
+          btn.className = 'px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium text-[#A1A1A6] hover:text-white transition-all';
+        }
+      });
+
+      document.getElementById('iphone-model-title').textContent = data.title;
+      document.getElementById('iphone-model-tagline').textContent = data.tagline;
+      document.getElementById('iphone-spec-display').textContent = data.display;
+      document.getElementById('iphone-spec-chip').textContent = data.chip;
+      document.getElementById('iphone-spec-camera').textContent = data.camera;
+      document.getElementById('iphone-spec-port').textContent = data.port;
+
+      document.getElementById('iphone-configure-cta').setAttribute('onclick', `configureProduct('${data.id}')`);
+      document.getElementById('iphone-details-cta').setAttribute('onclick', `openProductModal('${data.id}')`);
+
+      selectIphoneView('back');
+    }
+
+    function selectIphoneView(viewKey) {
+      const data = IPHONE_MODELS_DATA[activeIphoneModelKey];
+      ['back', 'front', 'camera'].forEach(v => {
+        const btn = document.getElementById(`iphone-view-${v}`);
+        if (v === viewKey) {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-black transition-all';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium text-[#D2D2D7] hover:text-white transition-all';
+        }
+      });
+      swapImageSmooth(document.getElementById('iphone-stage-img'), data.views[viewKey]);
+    }
+
+    function selectIphoneColor(colorName, hex, imgUrl) {
+      document.getElementById('iphone-color-label').textContent = colorName;
+      const swatches = document.querySelectorAll('#iphone-swatches .swatch-btn');
+      swatches.forEach(s => s.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      swapImageSmooth(document.getElementById('iphone-stage-img'), imgUrl);
+    }
+
+    function selectMacFinish(finishName, imgUrl) {
+      document.getElementById('mac-finish-label').textContent = finishName;
+      document.getElementById('mac-swatch-black').classList.toggle('active', finishName === 'Space Black');
+      document.getElementById('mac-swatch-silver').classList.toggle('active', finishName === 'Silver');
+      swapImageSmooth(document.getElementById('macbook-stage-img'), imgUrl);
+    }
+
+    function selectWatchFinish(finishName, imgUrl) {
+      document.getElementById('watch-finish-label').textContent = finishName;
+      const buttons = event.currentTarget.parentElement.querySelectorAll('.swatch-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      swapImageSmooth(document.getElementById('watch-stage-img'), imgUrl);
+    }
+
+    function selectAirpodsGallery(type, imgUrl) {
+      document.getElementById('airpods-gal-in-ear').className = type === 'in-ear'
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1D1D1F] text-white transition-all'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-all';
+      document.getElementById('airpods-gal-over-ear').className = type === 'over-ear'
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1D1D1F] text-white transition-all'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-all';
+      swapImageSmooth(document.getElementById('airpods-stage-img'), imgUrl);
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE PRODUCT CONFIGURATOR ("Make It Yours.")
+    // =========================================================================
+    function initConfigurator() {
+      const select = document.getElementById('cfg-model-select');
+      select.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name} — From ${formatUZS(p.basePrice)}</option>`).join('');
+      renderConfiguratorUI();
+    }
+
+    function configureProduct(productId) {
+      const exists = PRODUCTS.some(p => p.id === productId);
+      if (exists) {
+        configState.productId = productId;
+        configState.colorIndex = 0;
+        configState.storageIndex = 0;
+        document.getElementById('cfg-model-select').value = productId;
+        renderConfiguratorUI();
+      }
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleConfigModelChange() {
+      configState.productId = document.getElementById('cfg-model-select').value;
+      configState.colorIndex = 0;
+      configState.storageIndex = 0;
+      renderConfiguratorUI();
+    }
+
+    function selectConfigColor(idx) {
+      configState.colorIndex = idx;
+      renderConfiguratorUI();
+    }
+
+    function selectConfigStorage(idx) {
+      configState.storageIndex = idx;
+      renderConfiguratorUI();
+    }
+
+    function resetConfigurator() {
+      configState.colorIndex = 0;
+      configState.storageIndex = 0;
+      renderConfiguratorUI();
+      showToast('Configuration reset to standard model');
+    }
+
+    function renderConfiguratorUI() {
+      const product = PRODUCTS.find(p => p.id === configState.productId) || PRODUCTS[0];
+      const color = product.colors[configState.colorIndex] || product.colors[0];
+      const hasStorage = product.storageOptions && product.storageOptions.length > 0;
+      const storage = hasStorage ? (product.storageOptions[configState.storageIndex] || product.storageOptions[0]) : { label: 'Standard Edition', delta: 0 };
+
+      const totalPrice = product.basePrice + storage.delta;
+
+      // Update Preview Image & Summary Labels
+      swapImageSmooth(document.getElementById('cfg-preview-img'), color.img);
+      document.getElementById('cfg-summary-title').textContent = product.name;
+      document.getElementById('cfg-summary-subtitle').textContent = hasStorage
+        ? `${color.name} • ${storage.label}`
+        : color.name;
+      document.getElementById('cfg-color-name').textContent = color.name;
+      document.getElementById('cfg-price-display').textContent = formatUZS(totalPrice);
+
+      // Render Color Swatches
+      const colorContainer = document.getElementById('cfg-color-options');
+      colorContainer.innerHTML = product.colors.map((c, idx) => `
+        <button
+          type="button"
+          onclick="selectConfigColor(${idx})"
+          class="swatch-btn ${idx === configState.colorIndex ? 'active' : ''} w-9 h-9 rounded-full border border-black/20 shadow-inner"
+          style="background-color: ${c.hex};"
+          title="${c.name}"
+          aria-label="${c.name}"
+        ></button>
+      `).join('');
+
+      // Render Storage Options
+      const storageWrapper = document.getElementById('cfg-storage-wrapper');
+      const storageContainer = document.getElementById('cfg-storage-options');
+      if (hasStorage) {
+        storageWrapper.classList.remove('hidden');
+        storageContainer.innerHTML = product.storageOptions.map((s, idx) => `
+          <button
+            type="button"
+            onclick="selectConfigStorage(${idx})"
+            class="px-4 py-3 rounded-2xl border text-left transition-all ${
+              idx === configState.storageIndex
+                ? 'border-[#0071E3] bg-[#0071E3]/5 ring-1 ring-[#0071E3]'
+                : 'border-black/15 bg-white hover:border-black/40'
+            }"
+          >
+            <div class="text-sm font-semibold text-[#1D1D1F]">${s.label}</div>
+            <div class="text-[11px] text-[#6E6E73] mt-0.5">${s.delta === 0 ? 'Included' : '+' + formatUZS(s.delta)}</div>
+          </button>
+        `).join('');
+      } else {
+        storageWrapper.classList.add('hidden');
+      }
+    }
+
+    function addConfiguredToCart() {
+      const product = PRODUCTS.find(p => p.id === configState.productId);
+      const color = product.colors[configState.colorIndex];
+      const hasStorage = product.storageOptions && product.storageOptions.length > 0;
+      const storage = hasStorage ? product.storageOptions[configState.storageIndex] : { label: 'Standard', delta: 0 };
+
+      addToCart({
+        productId: product.id,
+        name: product.name,
+        color: color.name,
+        storage: storage.label,
+        price: product.basePrice + storage.delta,
+        img: color.img
+      });
+    }
+
+    // =========================================================================
+    // 6. PRODUCT CATALOG & FAVORITES
+    // =========================================================================
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const emptyState = document.getElementById('catalog-empty-state');
+
+      let filtered = PRODUCTS;
+      if (currentCatalogFilter === 'Favorites') {
+        filtered = PRODUCTS.filter(p => favorites.includes(p.id));
+      } else if (currentCatalogFilter !== 'All') {
+        filtered = PRODUCTS.filter(p => p.category === currentCatalogFilter);
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const isFav = favorites.includes(product.id);
+        const primaryColor = product.colors[0];
+
+        return `
+          <article class="group rounded-[28px] bg-white border border-black/5 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-500">
+            <div>
+              <!-- Top Category + Favorite Button -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#86868B]">${product.category}</span>
+                <button
+                  onclick="toggleFavorite('${product.id}')"
+                  class="w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center transition-colors"
+                  aria-label="Favorite ${product.name}"
+                >
+                  <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : 'text-[#1D1D1F]'}"></i>
+                </button>
+              </div>
+
+              <!-- Product Image -->
+              <div onclick="openProductModal('${product.id}')" class="cursor-pointer rounded-2xl overflow-hidden bg-[#F5F5F7] h-56 mb-5 img-zoom-container">
+                <img
+                  src="${primaryColor.img}"
+                  alt="${product.name}"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/800x600/F5F5F7/1D1D1F?text=${encodeURIComponent(product.name)}'"
+                />
+              </div>
+
+              <!-- Color Swatch Preview Dots -->
+              <div class="flex items-center gap-2 mb-3">
+                ${product.colors.map(c => `
+                  <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color: ${c.hex};" title="${c.name}"></span>
+                `).join('')}
+              </div>
+
+              <!-- Title & Tagline -->
+              <h3 onclick="openProductModal('${product.id}')" class="cursor-pointer text-xl font-semibold tracking-tightApple text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+                ${product.name}
+              </h3>
+              <p class="mt-1.5 text-sm text-[#6E6E73] line-clamp-2">
+                ${product.tagline}
+              </p>
+            </div>
+
+            <!-- Price & Action Buttons -->
+            <div class="mt-6 pt-4 border-t border-black/5">
+              <div class="text-base font-bold text-[#1D1D1F] mb-4">
+                ${formatUZS(product.basePrice)}
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  onclick="openProductModal('${product.id}')"
+                  class="py-2.5 px-4 rounded-full border border-black/15 hover:border-black text-xs font-medium text-[#1D1D1F] transition-colors"
+                >
+                  View Details
+                </button>
+                <button
+                  onclick="quickAddCatalogItem('${product.id}')"
+                  class="py-2.5 px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition-colors"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function setCatalogFilter(category) {
+      currentCatalogFilter = category;
+      document.querySelectorAll('#catalog-filters .filter-pill').forEach(btn => {
+        const isMatch = btn.getAttribute('data-filter') === category;
+        btn.className = isMatch
+          ? 'filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#1D1D1F] text-white transition-all inline-flex items-center gap-1.5'
+          : 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] hover:bg-black/5 transition-all inline-flex items-center gap-1.5';
+      });
+      renderCatalog();
+    }
+
+    function toggleFavorite(productId) {
+      const idx = favorites.indexOf(productId);
+      if (idx === -1) {
+        favorites.push(productId);
+        showToast('Saved to Favorites');
+      } else {
+        favorites.splice(idx, 1);
+        showToast('Removed from Favorites');
+      }
+      localStorage.setItem('apple_demo_favs', JSON.stringify(favorites));
+      updateBadges();
+      renderCatalog();
+    }
+
+    function jumpToFavorites() {
+      setCatalogFilter('Favorites');
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickAddCatalogItem(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const defaultColor = product.colors[0];
+      const defaultStorage = (product.storageOptions && product.storageOptions.length > 0)
+        ? product.storageOptions[0].label
+        : 'Standard';
+
+      addToCart({
+        productId: product.id,
+        name: product.name,
+        color: defaultColor.name,
+        storage: defaultStorage,
+        price: product.basePrice,
+        img: defaultColor.img
+      });
+    }
+
+    // =========================================================================
+    // 7. PRODUCT DETAILS MODAL
+    // =========================================================================
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      modalState = {
+        productId: product.id,
+        colorIndex: 0,
+        storageIndex: 0
+      };
+
+      renderProductModalContent();
+      document.getElementById('product-modal-backdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal-backdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function selectModalColor(idx) {
+      modalState.colorIndex = idx;
+      renderProductModalContent();
+    }
+
+    function selectModalStorage(idx) {
+      modalState.storageIndex = idx;
+      renderProductModalContent();
+    }
+
+    function renderProductModalContent() {
+      const product = PRODUCTS.find(p => p.id === modalState.productId);
+      const color = product.colors[modalState.colorIndex] || product.colors[0];
+      const hasStorage = product.storageOptions && product.storageOptions.length > 0;
+      const storage = hasStorage ? product.storageOptions[modalState.storageIndex] : { label: 'Standard', delta: 0 };
+      const finalPrice = product.basePrice + storage.delta;
+
+      const specsEntries = Object.entries(product.specs);
+
+      document.getElementById('product-modal-content').innerHTML = `
+        <!-- Left Image Column -->
+        <div class="md:col-span-6 bg-[#F5F5F7] p-6 sm:p-10 flex flex-col justify-between">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#0071E3]">${product.category}</span>
+          <div class="my-6 rounded-2xl overflow-hidden bg-white shadow-sm h-64 sm:h-80">
+            <img
+              src="${color.img}"
+              alt="${product.name}"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/800x600/FFFFFF/1D1D1F?text=${encodeURIComponent(product.name)}'"
+            />
+          </div>
+          <div class="text-xs text-[#6E6E73] text-center">
+            Selected Finish: <strong class="text-[#1D1D1F]">${color.name}</strong>
+          </div>
+        </div>
+
+        <!-- Right Details & Specs Column -->
+        <div class="md:col-span-6 p-6 sm:p-10 space-y-6">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-tightApple">${product.name}</h3>
+            <p class="mt-2 text-sm text-[#6E6E73] leading-relaxed">${product.description}</p>
+          </div>
+
+          <!-- Color Selection -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#86868B] mb-2">Finish</span>
+            <div class="flex items-center gap-3">
+              ${product.colors.map((c, idx) => `
+                <button
+                  onclick="selectModalColor(${idx})"
+                  class="swatch-btn ${idx === modalState.colorIndex ? 'active' : ''} w-7 h-7 rounded-full border border-black/20"
+                  style="background-color: ${c.hex};"
+                  title="${c.name}"
+                ></button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Storage Selection -->
+          ${hasStorage ? `
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[#86868B] mb-2">Capacity</span>
+              <div class="flex flex-wrap gap-2">
+                ${product.storageOptions.map((s, idx) => `
+                  <button
+                    onclick="selectModalStorage(${idx})"
+                    class="px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
+                      idx === modalState.storageIndex
+                        ? 'border-[#0071E3] bg-[#0071E3]/10 text-[#0071E3]'
+                        : 'border-black/15 text-[#1D1D1F] hover:border-black'
+                    }"
+                  >
+                    ${s.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Verified Specifications -->
+          <div class="pt-4 border-t border-black/10 space-y-2.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#86868B]">Key Specifications</span>
+            <div class="space-y-2">
+              ${specsEntries.map(([key, val]) => `
+                <div class="flex justify-between gap-4 text-xs">
+                  <span class="text-[#6E6E73]">${key}</span>
+                  <span class="font-medium text-[#1D1D1F] text-right">${val}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Price & Add to Cart -->
+          <div class="pt-5 border-t border-black/10 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] text-[#6E6E73] block">Total Price</span>
+              <span class="text-xl sm:text-2xl font-bold text-[#1D1D1F]">${formatUZS(finalPrice)}</span>
+            </div>
+            <button
+              onclick="addModalProductToCart()"
+              class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors"
+            >
+              Add to Bag
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function addModalProductToCart() {
+      const product = PRODUCTS.find(p => p.id === modalState.productId);
+      const color = product.colors[modalState.colorIndex];
+      const hasStorage = product.storageOptions && product.storageOptions.length > 0;
+      const storage = hasStorage ? product.storageOptions[modalState.storageIndex] : { label: 'Standard', delta: 0 };
+
+      addToCart({
+        productId: product.id,
+        name: product.name,
+        color: color.name,
+        storage: storage.label,
+        price: product.basePrice + storage.delta,
+        img: color.img
+      });
+      closeProductModal();
+    }
+
+    // =========================================================================
+    // 8. SHOPPING CART DRAWER & DEMO CHECKOUT
+    // =========================================================================
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById('cart-backdrop');
+      const panel = backdrop.querySelector('.cart-panel');
+      if (open) {
+        renderCart();
+        backdrop.classList.add('open');
+        panel.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } else {
+        panel.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function addToCart(item) {
+      const existingIndex = cart.findIndex(
+        c => c.productId === item.productId && c.color === item.color && c.storage === item.storage
+      );
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+
+      saveCart();
+      showToast(`Added ${item.name} to Bag`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('apple_demo_cart', JSON.stringify(cart));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-drawer-count').textContent = totalItems;
+
+      const favBadge = document.getElementById('fav-badge');
+      favBadge.textContent = favorites.length;
+      if (favorites.length > 0) {
+        favBadge.classList.remove('hidden');
+      } else {
+        favBadge.classList.add('hidden');
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-16 h-16 rounded-full bg-[#F5F5F7] flex items-center justify-center text-[#86868B] mb-4">
+              <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <h4 class="text-lg font-semibold text-[#1D1D1F]">Your Bag is empty.</h4>
+            <p class="text-sm text-[#6E6E73] mt-1 max-w-xs">
+              Explore our curated Apple device lineup or customize your own configuration.
+            </p>
+            <button onclick="toggleCartDrawer(false); document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" class="mt-6 px-6 py-2.5 rounded-full bg-[#0071E3] text-white text-xs font-medium">
+              Explore Catalog
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let subtotal = 0;
+
+      container.innerHTML = cart.map((item, idx) => {
+        const lineTotal = item.price * item.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="flex gap-4 p-4 rounded-2xl bg-[#F5F5F7] border border-black/5">
+            <img src="${item.img}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover bg-white shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-sm font-semibold text-[#1D1D1F] truncate">${item.name}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-[#86868B] hover:text-red-600 transition-colors" aria-label="Remove item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="text-xs text-[#6E6E73] mt-0.5">${item.color} • ${item.storage}</p>
+              <div class="mt-3 flex items-center justify-between">
+                <div class="inline-flex items-center rounded-full bg-white border border-black/10">
+                  <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold hover:bg-black/5 rounded-l-full">−</button>
+                  <span class="px-2.5 text-xs font-semibold">${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold hover:bg-black/5 rounded-r-full">+</button>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#1D1D1F]">${formatUZS(lineTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = formatUZS(subtotal);
+      document.getElementById('cart-total').textContent = formatUZS(subtotal);
+      lucide.createIcons();
+    }
+
+    function handleCheckoutDemo() {
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      toggleCartDrawer(false);
+
+      // Clear cart for demo order completion
+      cart = [];
+      saveCart();
+
+      const modalBody = document.getElementById('info-modal-body');
+      modalBody.innerHTML = `
+        <div class="text-center py-4 space-y-4">
+          <div class="w-14 h-14 rounded-full bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center mx-auto">
+            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-2xl font-semibold tracking-tightApple">Demo Order Confirmed</h3>
+          <p class="text-sm text-[#6E6E73] leading-relaxed">
+            Your simulated order of <strong>${count} device(s)</strong> totaling <strong>${formatUZS(total)}</strong> has been processed in this educational showcase.
+          </p>
+          <div class="p-3.5 rounded-2xl bg-[#F5F5F7] text-xs text-[#6E6E73]">
+            Note: No real financial transaction occurred. This is an independent educational concept.
+          </div>
+          <button onclick="closeInfoModal()" class="mt-2 px-7 py-3 rounded-full bg-[#0071E3] text-white text-sm font-medium">
+            Continue Exploring
+          </button>
+        </div>
+      `;
+      document.getElementById('info-modal-backdrop').classList.add('open');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. LEGAL MODALS, CONTACT FORM, MOBILE MENU & SCROLL ANIMATIONS
+    // =========================================================================
+    function openLegalModal(type) {
+      const modalBody = document.getElementById('info-modal-body');
+      if (type === 'privacy') {
+        modalBody.innerHTML = `
+          <h3 class="text-xl font-semibold mb-3">Privacy Policy (Educational Demo)</h3>
+          <p class="text-sm text-[#6E6E73] leading-relaxed mb-4">
+            This interactive showcase stores your shopping bag and favorite items locally in your browser's <code>localStorage</code> solely to demonstrate client-side e-commerce functionality. No personal data is transmitted to external servers.
+          </p>
+          <button onclick="closeInfoModal()" class="px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-xs font-medium">Close</button>
+        `;
+      } else {
+        modalBody.innerHTML = `
+          <h3 class="text-xl font-semibold mb-3">Terms of Use (Educational Concept)</h3>
+          <p class="text-sm text-[#6E6E73] leading-relaxed mb-4">
+            This website is an independent educational design and development concept created for portfolio presentation. It is not an official Apple website and is not affiliated with Apple Inc.
+          </p>
+          <button onclick="closeInfoModal()" class="px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-xs font-medium">Close</button>
+        `;
+      }
+      document.getElementById('info-modal-backdrop').classList.add('open');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal-backdrop').classList.remove('open');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-success').classList.remove('hidden');
+      e.target.reset();
+      showToast('Inquiry submitted (Demo)');
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // Intersection Observer for Smooth Scroll Reveals
+    function initScrollObservers() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    }
+
+    // Subtle Hero Parallax on Scroll
+    function initHeroParallax() {
+      const wrapper = document.getElementById('hero-parallax-wrapper');
+      if (!wrapper || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        if (scrolled < 900) {
+          wrapper.style.transform = `translateY(${scrolled * 0.08}px)`;
+        }
+      }, { passive: true });
+    }
+
+    // Initialize Everything on DOMContentLoaded
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initConfigurator();
+      renderCatalog();
+      updateBadges();
+      initScrollObservers();
+      initHeroParallax();
+
+      // Dismiss Cinematic Loader Curtain
+      setTimeout(() => {
+        const loader = document.getElementById('page-loader');
+        if (loader) loader.classList.add('loaded');
+      }, 550);
+    });
+  </script>
+</body>
+</html>
